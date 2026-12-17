@@ -1,0 +1,423 @@
+/* Settagem do CSS*/
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+#root { /*Cola o banner no centro*/
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100vh - 150px) /*Ajuste do banner*/
+}
+html,
+body {
+  height: 100%;
+}
+
+body {
+  padding-bottom: 150px;
+  /* de acordo com a altura do rodapé*/
+  display: flex;
+  flex-direction: column;
+  /* Mantem parte do conteudo  no centro */
+  min-height: 100vh;
+  margin: 0;
+  /*padding-top: 110px;*/
+  /* Compensa a altura do header fixo para o conteúdo não ficar por baixo */
+}
+
+
+
+/*############################# Cabeçalho#####################################*/
+
+.cabecalho {
+  width: 100%;
+  /*largura maxima*/
+  left: 0;
+  top: 0;
+  position: fixed;
+  /* mantem o header fixo no lugar */
+  margin: 0;
+  height: 80px;
+  /* tentei deixar a altura o tamanho mais proximo do modelo do figma*/
+  align-items: center;
+  justify-content: center;
+  background-color: #FAF2E5;
+  /*cor tema do figma*/
+  z-index: 1000;
+  /*indica que um elemento fica sempre na frente o valor de 1000 é para 
+    considerando que não sabemos as quantidades de elementos garatimos com o valor alto
+    */
+  border-bottom: 1px solid rgba(117, 45, 50, 0.8);
+  /* hr  */
+}
+
+
+
+.logo {
+  display: flex;
+  align-items: center;
+  margin-left: 60px;
+  /*afasta um pouco da margem esquerda*/
+}
+
+.logo img {
+  max-width: 200px;
+  height: auto;
+  /* Mantém a proporção correta da imagem */
+}
+
+
+/*############################# Cabeçalho - MENU #####################################*/
+.navbar {
+  display: flex;
+  /*Alinhamento do header*/
+  justify-content: space-between;
+  /* Organiza os elementos do header */
+  align-items: center;
+  /* ponto de referência dos elementos divs dentro da navbar*/
+  height: 100%;
+  /*Importante para centralizar*/
+  padding: 0 40px;
+
+}
+
+.nav {
+  display: flex;
+  flex-direction: row;
+  /*importante para que o menu fique em linha */
+  list-style: none;
+  /* tira a bolinha do menu */
+  gap: 60px;
+  /*distancia entre as letras do menu (melhorar)*/
+
+}
+
+.nav a {
+  text-decoration: none;
+  /*tira a linha sublinhada dos links*/
+  color: #752D32;
+  /* cor do texto*/
+}
+
+.nav a:hover {
+  text-decoration: underline;
+  /*adciona a linha sublinhada dos links*/
+}
+
+.botao-cabecalho {
+  display: inline-flex;
+  /* ajuda a alinhar o span para se comportar como botão*/
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #752D32;
+  background-color: #FAF2E5;
+  color: #752D32;
+  height: 50px;
+  width: 180px;
+  margin-right: 60px;
+  /*margem da direita*/
+}
+
+.botao-cabecalho:hover {
+  background-color: #752D32;
+  /* muda a cor do span */
+  color: white;
+  /* muda a cor do texto do span */
+  cursor: pointer;
+  /* muda o cursor do span e ajuda a transformar o span como parte do link */
+}
+
+
+/*############################# MENU DROPDOWN RESPONSIVO #####################################*/
+
+.btn-dropdown {
+  display: none;
+  /* importante! mantem inativo em modo desktop e ativo em modo tablet
+    ele ira ser ativado através do  DOMContentLoaded e viewport -content="width=device-width 
+    */
+  background-color: #FAF2E5;
+  /*cor do botao */
+  color: #752D32;
+  border: 1px solid #752D32;
+  padding: 10px 18px;
+  font-size: 16px;
+  cursor: pointer;
+  white-space: nowrap;
+  /* Impede o texto "Menu ☰" de quebrar linha */
+  transition: all 0.2s ease;
+  /*suaviza o a resposta do menu em 200ms */
+}
+
+.btn-dropdown:hover {
+  background-color: #752D32;
+  color: #ffffff;
+}
+
+/* Aumentado para 1100px por causa das margens laterais de 60px */
+@media (max-width: 1100px) {
+  .btn-dropdown {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .nav {
+    display: none;
+    /* sem o none ele vai aparecer sem apertar o botão*/
+    flex-direction: column;
+    /* digite row para exibir na horizontal*/
+    position: absolute;
+    /*fixador*/
+    top: calc(100% + 10px);
+    /*Calcula a posição matematicamente dando uma folga de 10px
+        isso evita que fique colado 
+        */
+    left: 50%;
+    /*centraliza*/
+    transform: translateX(-50%);
+    /*centraliza em conjunto com o left: 50%*/
+    background-color: #FAF2E5;
+    border: 1px solid #752D32;
+    min-width: 180px;
+    gap: 0;
+    padding: 8px 0;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+    z-index: 1001;
+    /* garante o menu a frente/sobrepondo do header */
+  }
+
+  .nav li {
+    width: 100%;
+    text-align: center;
+  }
+
+  .nav li a {
+    display: block;
+    padding: 12px 16px;
+    color: #752D32;
+  }
+
+  .nav li a:hover {
+    text-decoration: underline;
+  }
+
+  .nav.ativo {
+    /* mega importante para o java script*/
+    display: flex;
+  }
+
+}
+
+#centro-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  /*centralizador*/
+  /* Apenas cria a âncora, não move nada */
+}
+
+/*############################# FIM-MENU#####################################*/
+
+
+/*############################# MAIN #####################################*/
+
+main {
+  margin-top: 80px;
+  position: relative;
+  flex: 1;
+  /* Faz o main crescer e ocupar todo o espaço até o rodapé */
+  display: flex;
+  /* Permite que o banner estique por dentro dele */
+  width: 100%;
+    /* Garante largura total dentro do #root */
+}
+
+.principal {
+  text-align: center;
+  /*margin-top: 80px; acompanha a altura do header arrumar um jeito melhor*/
+}
+
+.banner-img-fundo {
+  position: absolute;
+  top: 0;
+  left: 0;
+  /*min-height: 380px;*/
+  object-fit: cover;
+  object-position: right center;
+  width: 100%;
+  height: 100%;
+  /* mantendo a proporção com a altura dentro do article e main*/
+  z-index: 1;
+  /* fica atrás */
+
+}
+
+.banner-sombra {
+  position: absolute;
+  inset: 0;
+  /* habilita o sombreamento*/
+  /* cobre 100% do banner */
+  background: linear-gradient(90deg,
+      /* degrade*/
+      rgba(20, 12, 8, 0.70) 35%,
+      rgba(156, 143, 143, 0) 100%);
+  z-index: 2;
+  /* sombrepõe o banner */
+}
+
+.banner-hero {
+  position: relative;
+  width: 100%;
+  height: auto;
+  /* Altura do banner */
+  overflow: hidden;
+  /*evita que corte o conteudo de um elemento se ultrapassar altura e largura*/
+  display: flex;
+  align-items: center;
+  /* Centraliza o texto verticalmente */
+}
+
+.banner-conteudo {
+  position: relative;
+  z-index: 3;
+  /* joga na frente pela regra do "parentesco"*/
+  max-width: auto;
+  /* Acompanha o tamanho da foto*/
+  margin-left: 100px;
+  /* Alinha com o logo do cabeçalho (40px navbar + 60px logo) */
+  text-align: left;
+  /* Alinha o texto à esquerda*/
+  color: #FAF2E5;
+}
+
+.banner-tag {
+  /*margin-left: 20px;*/
+  display: block;
+  font-size: 18px;
+  letter-spacing: 2px;
+  color: #E8B89A;
+  margin-bottom: 12px;
+}
+
+.banner-titulo {
+  font-family: Georgia, serif;
+  font-size: 48px;
+  font-weight: normal;
+  line-height: 1.1;
+  margin-bottom: 12px;
+  color: #FFFFFF;
+}
+
+.banner-titulo em {
+  font-style: oblique;
+  /* italic tbm fica legal*/
+  color: #F4E6D4;
+}
+
+.banner-descricao {
+  font-size: 16.6px;
+  letter-spacing: 0.5px;
+  font-weight: 1000;
+  line-height: 1.6;
+  color: #fff;
+  margin-bottom: 25px;
+}
+
+/* Botão normal (branco/creme claro igual à 1ª foto) */
+.btn-explorar {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 28px;
+  background-color: #FAF2E5;
+  color: #1F140E;
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: bold;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.btn-explorar:hover {
+  background-color: #E5A985;
+  color: #f7f6f6;
+  width: 220px;
+  font-size: 17px;
+  transition: ease 1.6s;
+  /* efeitinho bobo */
+}
+
+/*############################# Rodapé #####################################*/
+
+
+
+.rodape {
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  /* separa os itens*/
+  height: 150px;
+  text-align: center;
+  /* texto no centro */
+  background-color: #FAF2E5;
+  position: fixed;
+  /* fixa o rodape no final da pagina como fizemos
+    no cabeçalho junto com o bottom: 0*/
+  bottom: 0;
+  /* trabalha em conjunto com o position: fixed*/
+  padding: 0 40px;
+  /* alinha com o cabeçalho .navbar */
+  border-top: 1px solid rgba(117, 45, 50, 0.4);
+  /* hr sutil para organizar */
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+}
+
+.btn-voltar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  background-color: #FAF2E5;
+  color: #752D32;
+  padding: 10px 20px;
+  margin-right: 60px;
+  /* alinha com o botão do cabeçalho */
+
+}
+
+.btn-voltar:hover {
+  background-color: #752D32;
+  color: #ffffff;
+  transition: ease 1.6s;
+  /* efeitinho bobo */
+}
+
+.btn-voltar span {
+  display: none;
+  /* esconde o "Voltar ao " quando minimizar */
+}
+
+@media (max-width: 900px) {
+  .rodape {
+    flex-wrap: wrap;
+    /* quebra a linha quando a tela diminuir */
+    /* height: auto;        rodapé crescer se precisar de linhas */
+    padding: 15px 20px;
+    gap: 15px;
+  }
+
+  .rodape .logo {
+    margin-left: 0;
+    /* tira a margem grande no celular */
+  }
+
+  .btn-voltar {
+    margin-right: 0;
+    /* encosta na esquerda na nova linha */
+  }
+}
+

@@ -1,0 +1,156 @@
+html,
+body {
+    height: auto;    /* Permite que o body cresça junto com a rolagem */
+}
+
+/* Garante que o main do cardápio empilhe o título, botões e grade verticalmente */
+main.cardapio {
+    display: block;
+    margin-top: 80px;
+    padding: 60px 40px 100px; /* espaçamento*/
+    text-align: center;
+    background-color: #F5EBDD; /* Cor clonada */
+}
+
+.cardapio h3{
+    color: #752D32; /*cor do à mesa*/
+}
+
+.cardapio h1 { /* estilização do h1*/
+    font-family: Georgia, serif;
+    font-size: 48px;
+    color: #582f2f;
+    font-weight: normal;
+    margin: 10px 0 15px;
+}
+.cardapio p { /* estilização do paragrafo*/
+    color: #5C4942;
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+    font-size: 16px;
+
+}
+/* Botões de filtro */
+.filtros {
+    margin: 30px 0 40px;
+}
+
+.btn-filtro {
+    margin: 0 6px;
+    border: 1px solid #752D3240;
+    height: 40px;
+    width: 120px;
+    background-color: #FAF2E5;
+    color: #752D32;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-filtro:hover {
+    border-color: #752D32;
+}
+
+
+.btn-filtro:focus {
+    background-color: #752D32;
+    color: #FFFFFF;
+}
+
+/* Grade de 3 colunas igual ao Figma */
+#card {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    max-width: 1140px;
+    margin: 0 auto;
+    text-align: left;
+}
+
+
+
+/* Estilo de cada Card */
+.prato-card {
+    background-color: #FAF2E5;
+    border: 1px solid rgba(117, 45, 50, 0.12);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.prato-card img {
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+    transition: transform 0.5s ease; 
+}
+.prato-card:hover img {
+    transform: scale(1.1) translateX(12px);    /* animação */
+    opacity: 0.7;
+    
+}
+
+.prato-info {
+    padding: 24px;
+}
+
+.prato-categoria {
+    display: block;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    color: #752D32;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+/* Alinha o nome do prato à esquerda e o preço à direita */
+.prato-cabecalho {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.prato-cabecalho h2 {
+    font-family: Georgia, serif;
+    font-size: 22px;
+    font-weight: normal;
+    color: #2B1810;
+}
+
+.prato-preco {
+    font-weight: bold;
+    color: #752D32;
+    white-space: nowrap;
+}
+
+.prato-info p {
+    font-size: 14px;
+    line-height: 1.5;
+    color: #5C4942;
+    margin: 0;
+}
+
+/* Responsividade da grade */
+@media (max-width: 900px) {
+    #card {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    #card {
+        grid-template-columns: 1fr;
+    }
+}
+
+.paragrafo {
+    max-width: 1140px;
+    /* Mesma largura exata da grade #card */
+    margin: 30px auto 0;
+    /* Centraliza o bloco na tela e dá 30px de espaço abaixo dos cards */
+    text-align: left;
+    /* Alinha o texto com a borda esquerda do primeiro card */
+    color: #5C4942;
+    font-size: 14px;
+}

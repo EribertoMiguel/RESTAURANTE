@@ -1,0 +1,141 @@
+main.contato-page {
+    display: block;
+    margin-top: 80px;
+    padding: 80px 40px 200px;
+    /* Folga acima do rodapé fixo */
+    background-color: #FAF2E5;
+    width: 100%;
+}
+
+.contato-container {
+    max-width: 650px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;        /* Coloca o texto em cima e o formulário embaixo */
+    gap: 35px;
+}
+
+/* Coluna Esquerda */
+.contato-tag {
+    display: block;
+    font-size: 12px;
+    letter-spacing: 2px;
+    color: #752D32;
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+.contato-info {
+    text-align: center;
+    /* Centraliza o título e o parágrafo acima da caixa */
+}
+.contato-info h1 {
+    font-family: Georgia, serif;
+    font-size: 46px;
+    font-weight: normal;
+    color: #2B1810;
+    margin-bottom: 18px;
+}
+
+.contato-info p {
+    font-size: 16px;
+    line-height: 1.6;
+    color: #5C4942;
+    margin-bottom: 28px;
+}
+
+.contato-icone {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border: 1px solid rgba(117, 45, 50, 0.25);
+    border-radius: 50%;
+    color: #752D32;
+    font-size: 20px;
+}
+
+/* Caixa do Formulário (Direita) */
+.contato-box {
+    border: 1px solid rgba(117, 45, 50, 0.2);
+padding: 40px;
+    background-color: #FAF2E5;
+    box-shadow: 0 18px 40px rgba(43, 24, 16, 0.12);
+    /* Sombra suave e profunda */
+}
+
+.campo-grupo {
+    margin-bottom: 22px;
+    text-align: left;
+}
+
+.campo-grupo label {
+    display: block;
+    font-size: 14px;
+    font-weight: bold;
+    color: #2B1810;
+    margin-bottom: 8px;
+}
+
+.campo-grupo input,
+.campo-grupo textarea {
+    width: 100%;
+    padding: 14px 16px;
+    background-color: #EFE6D8;
+    /* Tom bege mais escuro igual ao modelo */
+    border: 1px solid transparent;
+    font-family: inherit;
+    font-size: 15px;
+    color: #2B1810;
+    outline: none;
+    transition: border-color 0.2s ease;
+}
+
+.campo-grupo input:focus,
+.campo-grupo textarea:focus {
+    border-color: #752D32;
+}
+
+.form-rodape {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-top: 10px;
+}
+
+.btn-enviar {
+    padding: 14px 28px;
+    background-color: #752D32;
+    color: #FFFFFF;
+    border: none;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color 0.2s ease;
+}
+
+.btn-enviar:hover {
+    background-color: #592024;
+}
+
+.aviso-simulado {
+    font-size: 13px;
+    color: #5C4942;
+}
+
+/* Responsivo (Tablet e Celular) */
+@media (max-width: 900px) {
+    .contato-container {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    main.contato-page {
+        padding: 40px 20px 180px;
+    }
+
+    .contato-box {
+        padding: 24px;
+    }
+}
